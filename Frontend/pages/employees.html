@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Employees | Sales Management</title>
+	<style>
+		:root { color-scheme: light; --ink: #172033; --muted: #687386; --line: #e5e9f0; --brand: #3759d7; --surface: #fff; --page: #f5f7fb; }
+		* { box-sizing: border-box; }
+		body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+		.layout { min-height: 100vh; display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+		aside { padding: 28px 18px; background: #18233b; color: #fff; }
+		.brand { margin: 0 10px 34px; font-size: 18px; font-weight: 700; }
+		nav a { display: block; padding: 11px 12px; margin: 4px 0; border-radius: 8px; color: #c6cee0; text-decoration: none; }
+		nav a[aria-current="page"], nav a:hover { background: #2a3857; color: #fff; }
+		main { width: 100%; max-width: 1440px; margin: 0 auto; padding: 34px clamp(20px, 4vw, 56px); }
+		.topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+		.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+		h1 { margin: 0; font-size: clamp(25px, 3vw, 32px); letter-spacing: -.5px; }
+		.button { border: 0; border-radius: 8px; padding: 10px 16px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+		.button:hover { background: #2948bf; }
+		.panel { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 8px #17203308; }
+		.toolbar { display: flex; align-items: center; gap: 12px; padding: 18px; border-bottom: 1px solid var(--line); }
+		.search { width: min(100%, 360px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; }
+		.count { margin-left: auto; color: var(--muted); font-size: 13px; }
+		.table-wrap { overflow-x: auto; }
+		table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+		th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+		th { color: var(--muted); background: #fbfcfe; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+		tbody tr:last-child td { border-bottom: 0; }
+		.state { padding: 38px 20px; color: var(--muted); text-align: center; }
+		.state strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 16px; }
+		.error { color: #b42318; }
+		dialog { width: min(460px, calc(100% - 32px)); padding: 24px; border: 0; border-radius: 12px; box-shadow: 0 18px 60px #17203333; }
+		dialog::backdrop { background: #17203380; }
+		dialog h2 { margin: 0 0 18px; }
+		.form-grid { display: grid; gap: 14px; }
+		label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+		input, select { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 7px; font: inherit; }
+		.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+		.secondary { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+		@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } aside { padding: 14px; } .brand { margin: 0 0 10px; } nav { display: flex; overflow-x: auto; } nav a { white-space: nowrap; } main { padding-top: 24px; } }
+	</style>
+</head>
+<body>
+	<div class="layout">
+		<aside>
+			<p class="brand">Sales Management</p>
+			<nav aria-label="Main navigation">
+				<a href="dashboard.html">Dashboard</a>
+				<a href="employees.html" aria-current="page">Employees</a>
+				<a href="customers.html">Customers</a>
+				<a href="sales.html">Sales</a>
+				<a href="reports.html">Reports</a>
+			</nav>
+		</aside>
+		<main>
+			<header class="topline">
+				<div><p class="eyebrow">People</p><h1>Employees</h1></div>
+				<button class="button" id="addEmployee" type="button">Add employee</button>
+			</header>
+			<section class="panel" aria-label="Employee directory">
+				<div class="toolbar">
+					<input class="search" id="employeeSearch" type="search" placeholder="Search employees…" aria-label="Search employees">
+					<span class="count" id="employeeCount"></span>
+				</div>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th></tr></thead>
+						<tbody id="employeeRows"></tbody>
+					</table>
+					<div class="state" id="employeeState" role="status" aria-live="polite"><strong>Loading employees…</strong></div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<dialog id="employeeDialog" aria-labelledby="dialogTitle">
+		<form id="employeeForm">
+			<h2 id="dialogTitle">Add employee</h2>
+			<div class="form-grid">
+				<label>Full name<input name="name" required autocomplete="name"></label>
+				<label>Email<input name="email" type="email" required autocomplete="email"></label>
+				<label>Role<input name="role" required></label>
+				<label>Department<input name="department" required></label>
+			</div>
+			<div class="form-actions"><button class="secondary" type="button" id="cancelDialog">Cancel</button><button class="button" type="submit">Save employee</button></div>
+		</form>
+	</dialog>
+
+	<script>
+		const endpoint = '/api/employees';
+		const rows = document.getElementById('employeeRows');
+		const state = document.getElementById('employeeState');
+		const count = document.getElementById('employeeCount');
+		const search = document.getElementById('employeeSearch');
+		const dialog = document.getElementById('employeeDialog');
+		let employees = [];
+
+		function renderEmployees() {
+			const query = search.value.trim().toLowerCase();
+			const visible = employees.filter(employee => [employee.name, employee.email, employee.role, employee.department, employee.status]
+				.some(value => String(value || '').toLowerCase().includes(query)));
+			rows.replaceChildren(...visible.map(employee => {
+				const row = document.createElement('tr');
+				[employee.name, employee.email, employee.role, employee.department, employee.status].forEach(value => {
+					const cell = document.createElement('td');
+					cell.textContent = value || '—';
+					row.append(cell);
+				});
+				return row;
+			}));
+			count.textContent = `${visible.length} ${visible.length === 1 ? 'employee' : 'employees'}`;
+			state.hidden = visible.length > 0;
+			if (!visible.length) {
+				state.innerHTML = employees.length
+					? '<strong>No matching employees</strong>Try a different search.'
+					: '<strong>No employees yet</strong>Add an employee to get started.';
+			}
+		}
+
+		async function loadEmployees() {
+			state.hidden = false;
+			state.classList.remove('error');
+			state.innerHTML = '<strong>Loading employees…</strong>';
+			try {
+				const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+				if (!response.ok) throw new Error('Unable to load employees.');
+				const data = await response.json();
+				employees = Array.isArray(data) ? data : (data.employees || []);
+				renderEmployees();
+			} catch {
+				state.classList.add('error');
+				state.innerHTML = '<strong>Could not load employees</strong>Check your connection and try again.';
+				count.textContent = '';
+			}
+		}
+
+		document.getElementById('addEmployee').addEventListener('click', () => dialog.showModal());
+		document.getElementById('cancelDialog').addEventListener('click', () => dialog.close());
+		search.addEventListener('input', renderEmployees);
+		document.getElementById('employeeForm').addEventListener('submit', async event => {
+			event.preventDefault();
+			const form = event.currentTarget;
+			const submit = form.querySelector('[type="submit"]');
+			submit.disabled = true;
+			try {
+				const response = await fetch(endpoint, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify(Object.fromEntries(new FormData(form)))
+				});
+				if (!response.ok) throw new Error('Unable to save employee.');
+				form.reset();
+				dialog.close();
+				await loadEmployees();
+			} catch {
+				alert('Could not save employee. Please try again.');
+			} finally {
+				submit.disabled = false;
+			}
+		});
+
+		loadEmployees();
+	</script>
+</body>
+</html>

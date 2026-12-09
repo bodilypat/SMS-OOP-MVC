@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sales Management</title>
+	<style>
+		*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#182238;font:16px/1.5 system-ui,sans-serif}header{padding:18px max(20px,calc((100% - 1100px)/2));background:#fff;border-bottom:1px solid #e3e8f0;font-weight:700}header b{color:#5268e8}main{max-width:1100px;margin:36px auto;padding:0 20px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}h1{margin:0;font-size:2rem;letter-spacing:-.04em}.muted{margin:4px 0 0;color:#758096}.panel{background:#fff;border:1px solid #e3e8f0;border-radius:12px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;gap:12px;padding:15px;border-bottom:1px solid #edf0f5}input,select,button{font:inherit}input,select{min-height:40px;padding:8px 11px;border:1px solid #d8dfeb;border-radius:7px}#search{width:min(350px,100%)}button{border:0;border-radius:7px;padding:9px 14px;cursor:pointer;font-weight:650}.primary{color:white;background:#5268e8}.secondary{background:#eef1f7;color:#34415b}.danger{background:#fff0f1;color:#a52a38}button:focus-visible,input:focus,select:focus{outline:3px solid #5268e83b}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 15px;border-bottom:1px solid #edf0f5;white-space:nowrap}th{font-size:.77rem;text-transform:uppercase;letter-spacing:.05em;color:#758096}tbody tr:last-child td{border:0}.status{border-radius:99px;background:#eaf7ef;color:#247247;padding:3px 9px;font-size:.82rem}.actions{display:flex;gap:7px}.actions button{padding:5px 9px;font-size:.85rem}#message{display:none;margin-bottom:14px;padding:10px 13px;border-radius:7px}#message.error{display:block;color:#9c2633;background:#fff0f1}#message.success{display:block;color:#21683e;background:#eaf7ef}#empty{text-align:center;padding:30px;color:#758096}dialog{border:0;border-radius:12px;padding:0;width:min(460px,calc(100% - 28px));box-shadow:0 20px 70px #17203340}dialog::backdrop{background:#17203370}.modal-head,.modal-body,.modal-foot{padding:16px 21px}.modal-head,.modal-foot{border-bottom:1px solid #edf0f5}.modal-foot{border:0;border-top:1px solid #edf0f5;display:flex;justify-content:flex-end;gap:9px}.modal-head h2{margin:0}.modal-body{display:grid;gap:12px}.field{display:grid;gap:5px}.field label{font-weight:650}.field input,.field select{width:100%}@media(max-width:600px){main{margin:24px auto}.heading,.toolbar{align-items:stretch;flex-direction:column}#search{width:100%}}
+	</style>
+</head>
+<body>
+	<header><b>Sales</b> Management System</header>
+	<main>
+		<section class="heading"><div><h1>Sales</h1><p class="muted">Manage and track your sales records.</p></div><button id="new-sale" class="primary">＋ New sale</button></section>
+		<div id="message" role="status" aria-live="polite"></div>
+		<section class="panel" aria-label="Sales records">
+			<div class="toolbar"><input id="search" type="search" placeholder="Search customer, product, or ID…" aria-label="Search sales"><button id="refresh" class="secondary">Refresh</button></div>
+			<div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sales"><tr><td id="empty" colspan="7">Loading sales…</td></tr></tbody></table></div>
+		</section>
+	</main>
+	<dialog id="sale-dialog" aria-labelledby="dialog-title"><form id="sale-form"><div class="modal-head"><h2 id="dialog-title">New sale</h2></div><div class="modal-body">
+		<input id="sale-id" type="hidden"><div class="field"><label for="customer">Customer</label><input id="customer" required maxlength="120"></div>
+		<div class="field"><label for="product">Product</label><input id="product" required maxlength="120"></div>
+		<div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+		<div class="field"><label for="amount">Amount</label><input id="amount" type="number" min="0" step="0.01" required></div>
+		<div class="field"><label for="status">Status</label><select id="status"><option>Completed</option><option>Pending</option><option>Cancelled</option></select></div>
+	</div><div class="modal-foot"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" id="save" class="primary">Save sale</button></div></form></dialog>
+	<script>
+		// Match this URL and the CRUD routes to your backend API.
+		const API_URL='/api/sales', tbody=document.querySelector('#sales'), notice=document.querySelector('#message'), dialog=document.querySelector('#sale-dialog'), form=document.querySelector('#sale-form');
+		let records=[];
+		async function api(url,options={}){const response=await fetch(url,{...options,headers:{'Content-Type':'application/json',...options.headers}});if(!response.ok)throw Error((await response.text())||`HTTP ${response.status}`);return response.status===204?null:response.json()}
+		function notify(text,type='success'){notice.textContent=text;notice.className=type;if(type==='success')setTimeout(()=>notice.className='',3500)}
+		function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+		function render(){const q=document.querySelector('#search').value.trim().toLowerCase(),rows=records.filter(r=>`${r.id??''} ${r.customer??''} ${r.product??''}`.toLowerCase().includes(q));if(!rows.length){tbody.innerHTML=`<tr><td id="empty" colspan="7">${records.length?'No matching sales.':'No sales yet. Create your first sale.'}</td></tr>`;return}tbody.innerHTML=rows.map(r=>`<tr><td>${safe(r.id??'—')}</td><td>${safe(r.customer||'—')}</td><td>${safe(r.product||'—')}</td><td>${safe(r.date?new Date(String(r.date).slice(0,10)+'T00:00:00').toLocaleDateString():'—')}</td><td>${safe(Number.isFinite(Number(r.amount))?new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'}).format(Number(r.amount)):'—')}</td><td><span class="status">${safe(r.status||'Completed')}</span></td><td><div class="actions"><button class="secondary" data-edit="${safe(r.id)}">Edit</button><button class="danger" data-delete="${safe(r.id)}">Delete</button></div></td></tr>`).join('')}
+		async function load(){tbody.innerHTML='<tr><td id="empty" colspan="7">Loading sales…</td></tr>';try{const data=await api(API_URL);records=Array.isArray(data)?data:(data?.sales||[]);render()}catch(error){tbody.innerHTML='<tr><td id="empty" colspan="7">Unable to load sales.</td></tr>';notify(`Could not load sales: ${error.message}`,'error')}}
+		function newSale(){form.reset();document.querySelector('#sale-id').value='';document.querySelector('#date').value=new Date().toISOString().slice(0,10);document.querySelector('#dialog-title').textContent='New sale';dialog.showModal()}
+		document.querySelector('#new-sale').addEventListener('click',newSale);document.querySelector('#cancel').addEventListener('click',()=>dialog.close());document.querySelector('#refresh').addEventListener('click',load);document.querySelector('#search').addEventListener('input',render);
+		tbody.addEventListener('click',async event=>{const edit=event.target.closest('[data-edit]'),del=event.target.closest('[data-delete]');if(edit){const r=records.find(item=>String(item.id)===edit.dataset.edit);if(!r)return;document.querySelector('#sale-id').value=r.id;document.querySelector('#customer').value=r.customer||'';document.querySelector('#product').value=r.product||'';document.querySelector('#date').value=String(r.date||'').slice(0,10);document.querySelector('#amount').value=r.amount??'';document.querySelector('#status').value=r.status||'Completed';document.querySelector('#dialog-title').textContent='Edit sale';dialog.showModal()}if(del){if(!confirm('Delete this sale?'))return;try{await api(`${API_URL}/${encodeURIComponent(del.dataset.delete)}`,{method:'DELETE'});notify('Sale deleted.');await load()}catch(error){notify(`Could not delete sale: ${error.message}`,'error')}}});
+		form.addEventListener('submit',async event=>{event.preventDefault();if(!form.reportValidity())return;const id=document.querySelector('#sale-id').value,payload={customer:document.querySelector('#customer').value.trim(),product:document.querySelector('#product').value.trim(),date:document.querySelector('#date').value,amount:Number(document.querySelector('#amount').value),status:document.querySelector('#status').value},save=document.querySelector('#save');save.disabled=true;try{await api(id?`${API_URL}/${encodeURIComponent(id)}`:API_URL,{method:id?'PUT':'POST',body:JSON.stringify(payload)});dialog.close();notify(id?'Sale updated.':'Sale created.');await load()}catch(error){notify(`Could not save sale: ${error.message}`,'error')}finally{save.disabled=false}});
+		load();
+	</script>
+</body>
+</html>

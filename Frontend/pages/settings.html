@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Settings | SalesFlow</title>
+	<style>
+		:root {
+			--ink: #17233c;
+			--muted: #78849a;
+			--line: #e8edf4;
+			--surface: #fff;
+			--canvas: #f6f8fc;
+			--primary: #4169e1;
+			--primary-soft: #edf2ff;
+			--green: #159a72;
+			font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+		* { box-sizing: border-box; }
+		body { margin: 0; background: var(--canvas); color: var(--ink); font-size: 14px; }
+		button, input, select { font: inherit; }
+		.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+		.sidebar { background: #111d35; color: #c4cce0; padding: 25px 16px; display: flex; flex-direction: column; }
+		.brand { display: flex; align-items: center; gap: 11px; color: #fff; font-size: 18px; font-weight: 750; padding: 0 11px 33px; letter-spacing: -.4px; }
+		.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #5275ef; color: white; font-size: 19px; }
+		.nav-label { color: #75829f; font-size: 10px; font-weight: 700; letter-spacing: 1.15px; padding: 0 12px 10px; }
+		.nav { display: grid; gap: 5px; }
+		.nav a { display: flex; align-items: center; gap: 12px; color: #b6c0d5; text-decoration: none; padding: 11px 12px; border-radius: 8px; font-weight: 500; }
+		.nav a:hover, .nav a.active { background: #243452; color: #fff; }
+		.nav a.active { box-shadow: inset 3px 0 #6687ff; }
+		.nav-icon { width: 19px; text-align: center; color: #93a2c0; font-size: 16px; }
+		.sidebar-bottom { margin-top: auto; border-top: 1px solid #293650; padding: 19px 8px 0; }
+		.workspace { display: flex; align-items: center; gap: 10px; }
+		.avatar { display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: #dce5ff; color: #3455b3; font-weight: 700; }
+		.workspace strong { display: block; color: #fff; font-size: 12px; }
+		.workspace small { display: block; color: #94a1ba; margin-top: 3px; font-size: 11px; }
+		main { min-width: 0; }
+		.topbar { height: 70px; padding: 0 42px; display: flex; justify-content: flex-end; align-items: center; gap: 22px; background: #fff; border-bottom: 1px solid var(--line); }
+		.topbar a { text-decoration: none; color: #65728a; }
+		.top-user { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+		.top-user .avatar { width: 32px; height: 32px; font-size: 12px; }
+		.content { max-width: 1120px; margin: 0 auto; padding: 36px 42px 54px; }
+		.heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 27px; }
+		h1 { font-size: 27px; letter-spacing: -.7px; margin: 0 0 7px; }
+		.subtitle { color: var(--muted); margin: 0; }
+		.saved { color: var(--green); font-size: 12px; padding-top: 8px; }
+		.settings-layout { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 22px; align-items: start; }
+		.settings-nav, .card { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
+		.settings-nav { padding: 9px; }
+		.settings-nav a { display: flex; gap: 10px; padding: 11px 12px; color: #66738a; text-decoration: none; border-radius: 7px; font-size: 13px; }
+		.settings-nav a.active { color: #3156c6; background: var(--primary-soft); font-weight: 650; }
+		.panel { display: grid; gap: 18px; }
+		.card { padding: 22px 24px; }
+		.card-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 21px; }
+		h2 { font-size: 16px; margin: 0 0 5px; letter-spacing: -.2px; }
+		.card-heading p { color: var(--muted); font-size: 12px; margin: 0; }
+		.profile-row { display: flex; align-items: center; gap: 15px; padding-bottom: 21px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+		.profile-row .avatar { width: 54px; height: 54px; font-size: 17px; }
+		.profile-copy { flex: 1; }
+		.profile-copy strong { display: block; font-size: 14px; margin-bottom: 5px; }
+		.profile-copy span { color: var(--muted); font-size: 12px; }
+		.button { border: 1px solid #dce3ee; background: #fff; color: #46536b; border-radius: 6px; padding: 9px 13px; font-weight: 600; font-size: 12px; cursor: pointer; }
+		.button:hover { background: #f7f9fc; }
+		.button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+		.button.primary:hover { background: #3459cd; }
+		.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 18px; }
+		.field { display: grid; gap: 7px; }
+		.field label { font-size: 12px; font-weight: 650; color: #4a5870; }
+		.field input, .field select { width: 100%; height: 39px; border: 1px solid #dfe5ee; border-radius: 6px; padding: 0 11px; color: var(--ink); background: #fff; outline: none; }
+		.field input:focus, .field select:focus { border-color: #7590ee; box-shadow: 0 0 0 3px #edf1ff; }
+		.field input::placeholder { color: #a4adbc; }
+		.full { grid-column: 1 / -1; }
+		.card-footer { display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid var(--line); margin-top: 21px; padding-top: 16px; }
+		.toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+		.toggle-row:first-of-type { border-top: 0; padding-top: 0; }
+		.toggle-copy strong { display: block; font-size: 13px; margin-bottom: 4px; }
+		.toggle-copy span { color: var(--muted); font-size: 12px; }
+		.switch { appearance: none; width: 38px; height: 22px; background: #cbd3df; border-radius: 99px; position: relative; cursor: pointer; flex: 0 0 auto; transition: background .2s; }
+		.switch::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 3px #0002; }
+		.switch:checked { background: var(--primary); }
+		.switch:checked::after { transform: translateX(16px); }
+		@media (max-width: 850px) {
+			.app { grid-template-columns: 72px minmax(0, 1fr); }
+			.sidebar { padding: 20px 10px; }
+			.brand { padding: 0 9px 30px; }
+			.brand-name, .nav-label, .nav a span:not(.nav-icon), .workspace > div { display: none; }
+			.nav a { justify-content: center; padding: 12px 8px; }
+			.sidebar-bottom { padding-left: 7px; padding-right: 7px; }
+			.topbar { padding: 0 24px; }
+			.content { padding: 29px 24px; }
+			.settings-layout { grid-template-columns: 1fr; }
+			.settings-nav { display: flex; overflow-x: auto; }
+			.settings-nav a { white-space: nowrap; }
+		}
+		@media (max-width: 560px) {
+			.app { grid-template-columns: 1fr; }
+			.sidebar { display: none; }
+			.topbar { height: 58px; padding: 0 17px; }
+			.content { padding: 24px 16px; }
+			.heading { margin-bottom: 20px; }
+			.saved { display: none; }
+			.card { padding: 19px 16px; }
+			.form-grid { grid-template-columns: 1fr; }
+			.full { grid-column: auto; }
+			.profile-row { flex-wrap: wrap; }
+			.profile-row .button { margin-left: 69px; }
+		}
+	</style>
+</head>
+<body>
+	<div class="app">
+		<aside class="sidebar" aria-label="Main navigation">
+			<div class="brand"><span class="brand-mark">↗</span><span class="brand-name">SalesFlow</span></div>
+			<div class="nav-label">WORKSPACE</div>
+			<nav class="nav">
+				<a href="#"><span class="nav-icon">▦</span><span>Overview</span></a>
+				<a href="#"><span class="nav-icon">◎</span><span>Leads</span></a>
+				<a href="#"><span class="nav-icon">♙</span><span>Contacts</span></a>
+				<a href="#"><span class="nav-icon">▤</span><span>Companies</span></a>
+				<a href="#"><span class="nav-icon">◈</span><span>Deals</span></a>
+				<a href="#"><span class="nav-icon">▥</span><span>Reports</span></a>
+			</nav>
+			<div class="nav-label" style="margin-top:30px">PREFERENCES</div>
+			<nav class="nav">
+				<a href="#"><span class="nav-icon">♧</span><span>Team</span></a>
+				<a class="active" href="#" aria-current="page"><span class="nav-icon">⚙</span><span>Settings</span></a>
+			</nav>
+			<div class="sidebar-bottom">
+				<div class="workspace"><div class="avatar" aria-hidden="true">▣</div><div><strong>Workspace</strong><small>Organization</small></div></div>
+			</div>
+		</aside>
+
+		<main>
+			<header class="topbar">
+				<a href="#" aria-label="Help and support">Help &amp; support</a>
+				<a class="top-user" href="#profile"><span>Account</span><span aria-hidden="true">⌄</span></a>
+			</header>
+			<div class="content">
+				<div class="heading">
+					<div><h1>Settings</h1><p class="subtitle">Manage your account and sales workspace preferences.</p></div>
+				</div>
+				<div class="settings-layout">
+					<nav class="settings-nav" aria-label="Settings sections">
+						<a class="active" href="#profile" aria-current="page">♙ &nbsp; My profile</a>
+						<a href="#notifications">♧ &nbsp; Notifications</a>
+					</nav>
+					<div class="panel">
+						<section class="card" id="profile">
+							<div class="card-heading"><div><h2>Personal information</h2><p>Update your photo and personal details.</p></div></div>
+							<div class="profile-row">
+								<div class="avatar" aria-hidden="true">＋</div>
+								<div class="profile-copy"><strong>Profile photo</strong><span>JPG or PNG. 2 MB max.</span></div>
+								<button class="button" type="button">Upload photo</button>
+							</div>
+							<form>
+								<div class="form-grid">
+									<div class="field"><label for="first-name">First name</label><input id="first-name" name="first-name" autocomplete="given-name" placeholder="Enter your first name"></div>
+									<div class="field"><label for="last-name">Last name</label><input id="last-name" name="last-name" autocomplete="family-name" placeholder="Enter your last name"></div>
+									<div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
+									<div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number"></div>
+									<div class="field"><label for="role">Job title</label><input id="role" name="role" autocomplete="organization-title" placeholder="Enter your job title"></div>
+									<div class="field"><label for="timezone">Time zone</label><select id="timezone" name="timezone"><option value="" selected disabled>Select your time zone</option><option value="America/Los_Angeles">Pacific Time</option><option value="America/New_York">Eastern Time</option><option value="UTC">UTC</option></select></div>
+								</div>
+								<div class="card-footer"><button class="button" type="reset">Cancel</button><button class="button primary" type="submit">Save changes</button></div>
+							</form>
+						</section>
+
+						<section class="card" id="notifications">
+							<div class="card-heading"><div><h2>Notifications</h2><p>Choose what updates you receive from SalesFlow.</p></div></div>
+							<div class="toggle-row"><div class="toggle-copy"><strong>Deal activity</strong><span>Get notified when deals are created or updated.</span></div><input class="switch" type="checkbox" checked aria-label="Deal activity notifications"></div>
+							<div class="toggle-row"><div class="toggle-copy"><strong>Weekly sales summary</strong><span>Receive a weekly email with your team's sales performance.</span></div><input class="switch" type="checkbox" checked aria-label="Weekly sales summary"></div>
+							<div class="toggle-row"><div class="toggle-copy"><strong>Product announcements</strong><span>News about features, improvements, and tips.</span></div><input class="switch" type="checkbox" aria-label="Product announcements"></div>
+						</section>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories | Sales Management</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2940;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}.layout{min-height:100vh;display:flex}.sidebar{width:230px;background:#172239;color:#cad1df;padding:25px 16px;flex-shrink:0}.brand{color:#fff;font-size:16px;font-weight:700;margin:0 8px 34px}.brand b{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:9px;border-radius:9px;background:#5b68e8}.label{margin:23px 10px 9px;color:#8591a9;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav a{padding:11px 12px;border-radius:7px;color:#c4ccda;text-decoration:none;font-size:13px}.nav a.active,.nav a:hover{background:#293650;color:#fff}.nav a.active{box-shadow:inset 3px 0 #7883ff}.workspace{min-width:0;flex:1}.topbar{height:66px;background:#fff;border-bottom:1px solid #e8ebf1;display:flex;align-items:center;justify-content:space-between;padding:0 36px;color:#758198;font-size:13px}.topbar strong{color:#28364e}.account{display:flex;align-items:center;gap:9px;color:#39465b}.avatar{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#e9eaff;color:#5966dc;font-weight:700}.main{max-width:1180px;margin:auto;padding:36px}.heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#7c879c;font-weight:700;margin-bottom:7px}h1{font-size:27px;letter-spacing:-.5px;margin:0;color:#1d2b44}.subtitle{color:#7b879b;font-size:13px;margin:8px 0 0}.button{border:0;border-radius:7px;padding:11px 15px;background:#5966e8;color:white;font:600 13px inherit;cursor:pointer}.button:hover{background:#4956d4}.button:disabled{opacity:.6;cursor:wait}.panel{background:#fff;border:1px solid #e8ebf1;border-radius:9px;overflow:hidden}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 19px;border-bottom:1px solid #edf0f4;color:#7e899e;font-size:12px}.search{width:250px;height:36px;border:1px solid #e0e5ed;border-radius:6px;padding:0 11px;font:13px inherit;outline:none}.search:focus,.field input:focus,.field textarea:focus{border-color:#8790ee;box-shadow:0 0 0 3px #5966e81a}table{width:100%;border-collapse:collapse;text-align:left}th{height:43px;background:#fafbfc;color:#8792a5;font-size:10px;letter-spacing:.7px;text-transform:uppercase;padding:0 19px}td{height:59px;border-top:1px solid #f0f2f6;padding:0 19px;font-size:13px;color:#3b485d}td:first-child{font-weight:600;color:#26344c}.description{color:#77839a}.actions{text-align:right}.delete{border:0;background:transparent;color:#bf5862;font:600 12px inherit;cursor:pointer}.empty,.loading{padding:58px 20px;text-align:center}.empty-mark{margin:0 auto 13px;width:48px;height:48px;border-radius:14px;background:#f0f1ff;color:#616de0;display:grid;place-items:center;font-size:21px}.empty h2{font-size:15px;margin:0;color:#28364e}.empty p{max-width:390px;margin:8px auto 17px;color:#8290a4;font-size:12px;line-height:1.6}.loading{color:#8290a4;font-size:13px}.notice{display:none;margin-bottom:14px;padding:11px 13px;border-radius:6px;font-size:12px}.notice.show{display:block}.notice.error{background:#fff0f1;color:#a23f4c}.notice.success{background:#eef2ff;color:#53617a}.backdrop{position:fixed;inset:0;background:#111b3166;display:none;align-items:center;justify-content:center;padding:18px}.backdrop.open{display:flex}.dialog{width:min(430px,100%);background:#fff;border-radius:11px;padding:23px;box-shadow:0 18px 60px #101a3040}.dialog h2{font-size:18px;margin:0;color:#26344d}.dialog p{font-size:12px;color:#7f8ba0;margin:7px 0 20px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:600;color:#46536a}.field input,.field textarea{border:1px solid #dfe4ec;border-radius:6px;padding:10px;font:13px inherit;outline:none}.field textarea{min-height:80px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.secondary{background:white;color:#5e6a80;border:1px solid #dfe4ec}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:700px){.sidebar{display:none}.topbar{padding:0 17px}.main{padding:25px 16px}.heading{align-items:flex-start;flex-direction:column}.heading .button{width:100%}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.table-wrap{overflow:auto}th,td{padding:0 12px}.description{min-width:170px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><b>S</b>Sales Management</div>
+      <div class="label">Workspace</div>
+      <nav class="nav">
+        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+        <a href="sales.html">↗ &nbsp; Sales</a>
+        <a href="products.html">◫ &nbsp; Products</a>
+        <a href="categories.html" class="active" aria-current="page">◇ &nbsp; Categories</a>
+        <a href="customers.html">♙ &nbsp; Customers</a>
+        <a href="reports.html">▤ &nbsp; Reports</a>
+      </nav>
+      <div class="label">Preferences</div><nav class="nav"><a href="settings.html">⚙ &nbsp; Settings</a></nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>Workspace &nbsp;/&nbsp; <strong>Categories</strong></span><div class="account"><span class="avatar">U</span>Account</div></header>
+      <main class="main">
+        <div class="heading"><div><div class="eyebrow">Catalog</div><h1>Categories</h1><p class="subtitle">Organize your products into clear, manageable groups.</p></div><button class="button" id="add">＋ &nbsp;Add category</button></div>
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+        <section class="panel" aria-label="Product categories">
+          <div class="toolbar"><span id="count">Loading categories…</span><input id="search" class="search" type="search" placeholder="Search categories" aria-label="Search categories"></div>
+          <div id="content"><div class="loading">Loading categories…</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="backdrop" id="backdrop">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Add category</h2><p>Create a category to organize your products.</p>
+      <form id="form"><div class="field"><label for="name">Category name *</label><input id="name" name="name" maxlength="100" required autocomplete="off" placeholder="Enter a category name"></div><div class="field"><label for="description">Description</label><textarea id="description" name="description" maxlength="500" placeholder="Add an optional description"></textarea></div><div class="dialog-actions"><button type="button" class="button secondary" id="cancel">Cancel</button><button type="submit" class="button" id="save">Save category</button></div></form>
+    </section>
+  </div>
+  <script>
+    (()=>{
+      const endpoint='/api/categories', content=document.querySelector('#content'), count=document.querySelector('#count'), search=document.querySelector('#search'), notice=document.querySelector('#notice'), backdrop=document.querySelector('#backdrop'), form=document.querySelector('#form');
+      let categories=[];
+      const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      function message(text,type='error'){notice.textContent=text;notice.className=`notice show ${type}`}
+      function render(){
+        const q=search.value.trim().toLowerCase(), rows=categories.filter(c=>`${c.name||''} ${c.description||''}`.toLowerCase().includes(q));
+        count.textContent=`${rows.length} ${rows.length===1?'category':'categories'}`;
+        if(!rows.length){content.innerHTML=`<div class="empty"><div class="empty-mark">◇</div><h2>${q?'No matching categories':'No categories yet'}</h2><p>${q?'Try another search term.':'Create your first category to start organizing your product catalog.'}</p>${q?'':'<button class="button" id="empty-add">＋ &nbsp;Add category</button>'}</div>`;document.querySelector('#empty-add')?.addEventListener('click',open);return}
+        content.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Category</th><th>Description</th><th>Products</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>${rows.map(c=>`<tr><td>${esc(c.name)}</td><td class="description">${esc(c.description||'—')}</td><td>${Number(c.productCount??c.product_count??0)}</td><td class="actions"><button class="delete" data-id="${esc(c.id)}" aria-label="Delete ${esc(c.name)}">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+        content.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>remove(b.dataset.id)));
+      }
+      async function load(){content.innerHTML='<div class="loading">Loading categories…</div>';try{const r=await fetch(endpoint,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('Categories could not be loaded.');const data=await r.json();categories=Array.isArray(data)?data:(data.categories||[]);notice.className='notice';render()}catch(e){count.textContent='—';content.innerHTML='<div class="empty"><div class="empty-mark">!</div><h2>Categories unavailable</h2><p>We could not load categories. Check your connection and try again.</p><button class="button" id="retry">Try again</button></div>';document.querySelector('#retry').addEventListener('click',load);message(e.message)}}
+      function open(){notice.className='notice';backdrop.classList.add('open');document.querySelector('#name').focus()}
+      function close(){backdrop.classList.remove('open');form.reset()}
+      async function remove(id){if(!id||!confirm('Delete this category?'))return;try{const r=await fetch(`${endpoint}/${encodeURIComponent(id)}`,{method:'DELETE'});if(!r.ok)throw Error('Unable to delete category.');categories=categories.filter(c=>String(c.id)!==String(id));render();message('Category deleted.','success')}catch(e){message(e.message)}}
+      document.querySelector('#add').addEventListener('click',open);document.querySelector('#cancel').addEventListener('click',close);backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});search.addEventListener('input',render);
+      form.addEventListener('submit',async e=>{e.preventDefault();const button=document.querySelector('#save'),payload={name:form.elements.name.value.trim(),description:form.elements.description.value.trim()};if(!payload.name)return;button.disabled=true;try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error('Unable to create category.');const data=await r.json();categories.push(data.category||data);close();render();message('Category created.','success')}catch(error){message(error.message)}finally{button.disabled=false}});
+      load();
+    })();
+  </script>
+</body>
+</html>
