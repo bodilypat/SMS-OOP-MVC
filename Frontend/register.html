@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#f6f8fc">
+	<title>Create account | SalesFlow</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #17243b;
+			--muted: #748198;
+			--line: #e4e9f1;
+			--blue: #4263eb;
+			--blue-dark: #3452d1;
+			--surface: #fff;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			padding: 32px 18px;
+			background: #f6f8fc;
+			color: var(--ink);
+			font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+		.layout {
+			width: min(100%, 1050px);
+			min-height: 650px;
+			display: grid;
+			grid-template-columns: 0.92fr 1.08fr;
+			overflow: hidden;
+			background: var(--surface);
+			border: 1px solid #e9edf4;
+			border-radius: 22px;
+			box-shadow: 0 24px 70px rgba(32, 52, 94, .10);
+		}
+		.intro {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			padding: 42px;
+			overflow: hidden;
+			color: #fff;
+			background: linear-gradient(145deg, #253fae 0%, #4263eb 56%, #6f82f5 100%);
+		}
+		.intro::before, .intro::after {
+			content: "";
+			position: absolute;
+			border: 1px solid rgba(255,255,255,.15);
+			border-radius: 50%;
+			pointer-events: none;
+		}
+		.intro::before { width: 390px; height: 390px; right: -210px; top: 100px; }
+		.intro::after { width: 280px; height: 280px; right: -160px; top: 155px; }
+		.brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 750; letter-spacing: -.4px; }
+		.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(255,255,255,.18); }
+		.brand-mark svg { width: 20px; height: 20px; }
+		.intro-copy { position: relative; z-index: 1; max-width: 360px; margin: auto 0; padding: 55px 0; }
+		.eyebrow { margin: 0 0 16px; color: #d7ddff; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+		h1 { margin: 0; font-size: clamp(32px, 4vw, 43px); line-height: 1.12; letter-spacing: -1.6px; }
+		.intro-copy > p:last-of-type { margin: 18px 0 0; color: #e0e5ff; font-size: 15px; line-height: 1.75; }
+		.metrics { position: relative; z-index: 1; display: flex; gap: 34px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.22); }
+		.metric strong { display: block; font-size: 20px; letter-spacing: -.4px; }
+		.metric span { color: #d9e0ff; font-size: 12px; }
+		.form-panel { display: flex; align-items: center; justify-content: center; padding: 45px 56px; }
+		.form-wrap { width: 100%; max-width: 420px; }
+		.form-heading { margin-bottom: 27px; }
+		.form-heading h2 { margin: 0 0 7px; font-size: 27px; letter-spacing: -.8px; }
+		.form-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+		.form-heading a, .login a { color: var(--blue); font-weight: 650; text-decoration: none; }
+		.form-heading a:hover, .login a:hover { text-decoration: underline; }
+		.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 14px; }
+		.field { min-width: 0; }
+		.field.full { grid-column: 1 / -1; }
+		label { display: block; margin-bottom: 7px; color: #34425a; font-size: 12px; font-weight: 650; }
+		input, select {
+			width: 100%;
+			height: 45px;
+			padding: 0 13px;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			outline: none;
+			background: #fff;
+			color: var(--ink);
+			font: inherit;
+			font-size: 13px;
+			transition: border-color .2s, box-shadow .2s;
+		}
+		input::placeholder { color: #a4adbc; }
+		input:focus, select:focus { border-color: #7188f2; box-shadow: 0 0 0 3px rgba(66,99,235,.12); }
+		select { appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23748198' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+		.password-box { position: relative; }
+		.password-box input { padding-right: 58px; }
+		.password-toggle { position: absolute; top: 0; right: 10px; height: 45px; padding: 0 5px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 11px; font-weight: 650; }
+		.hint { margin: 6px 0 0; color: #8a95a8; font-size: 11px; }
+		.terms { display: flex; align-items: flex-start; gap: 9px; margin: 20px 0 17px; color: #6d798d; font-size: 12px; }
+		.terms input { flex: 0 0 15px; width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--blue); }
+		.terms label { margin: 0; color: inherit; font-size: inherit; font-weight: 400; }
+		.terms a { color: var(--blue); text-decoration: none; }
+		.submit {
+			width: 100%;
+			height: 47px;
+			border: 0;
+			border-radius: 8px;
+			background: var(--blue);
+			color: #fff;
+			cursor: pointer;
+			font: inherit;
+			font-size: 14px;
+			font-weight: 700;
+			box-shadow: 0 5px 12px rgba(66,99,235,.2);
+			transition: background .2s, transform .2s;
+		}
+		.submit:hover { background: var(--blue-dark); transform: translateY(-1px); }
+		.login { margin: 18px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
+		@media (max-width: 760px) {
+			.layout { max-width: 540px; grid-template-columns: 1fr; }
+			.intro { min-height: 230px; padding: 27px 30px; }
+			.intro-copy { padding: 32px 0 25px; }
+			.intro-copy h1 { max-width: 390px; font-size: 32px; }
+			.intro-copy > p:last-of-type { margin-top: 10px; }
+			.metrics { display: none; }
+			.form-panel { padding: 35px 30px 40px; }
+		}
+		@media (max-width: 420px) {
+			body { padding: 0; background: #fff; }
+			.layout { min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+			.intro { min-height: 205px; }
+			.field-grid { grid-template-columns: 1fr; gap: 14px; }
+			.field.full { grid-column: auto; }
+			.form-panel { padding: 29px 23px 34px; }
+		}
+	</style>
+</head>
+<body>
+	<main class="layout">
+		<aside class="intro" aria-label="SalesFlow introduction">
+			<div class="brand">
+				<span class="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9 12l3.2 3.2L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 7H20v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</span>
+				SalesFlow
+			</div>
+			<div class="intro-copy">
+				<p class="eyebrow">Sales management, simplified</p>
+				<h1>Turn every opportunity into growth.</h1>
+				<p>Bring your team, customer relationships, and sales pipeline together in one clear view.</p>
+			</div>
+			<div class="metrics" aria-label="Platform highlights">
+				<div class="metric"><strong>One view</strong><span>Your entire pipeline</span></div>
+				<div class="metric"><strong>More focus</strong><span>Less admin, more selling</span></div>
+			</div>
+		</aside>
+
+		<section class="form-panel" aria-labelledby="form-title">
+			<div class="form-wrap">
+				<header class="form-heading">
+					<h2 id="form-title">Create your account</h2>
+					<p>Get started with SalesFlow today.</p>
+				</header>
+				<form action="#" method="post">
+					<div class="field-grid">
+						<div class="field">
+							<label for="first-name">First name</label>
+							<input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Alex" required>
+						</div>
+						<div class="field">
+							<label for="last-name">Last name</label>
+							<input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Morgan" required>
+						</div>
+						<div class="field full">
+							<label for="work-email">Work email</label>
+							<input id="work-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+						</div>
+						<div class="field full">
+							<label for="company">Company name</label>
+							<input id="company" name="company" type="text" autocomplete="organization" placeholder="Your company" required>
+						</div>
+						<div class="field full">
+							<label for="role">Your role</label>
+							<select id="role" name="role" required>
+								<option value="" disabled selected>Select your role</option>
+								<option>Sales representative</option>
+								<option>Sales manager</option>
+								<option>Business owner</option>
+								<option>Operations</option>
+								<option>Other</option>
+							</select>
+						</div>
+						<div class="field full">
+							<label for="password">Create password</label>
+							<div class="password-box">
+								<input id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+								<button class="password-toggle" type="button" aria-controls="password" aria-pressed="false">Show</button>
+							</div>
+							<p class="hint">Use at least 8 characters.</p>
+						</div>
+					</div>
+					<div class="terms">
+						<input id="terms" name="terms" type="checkbox" required>
+						<label for="terms">I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.</label>
+					</div>
+					<button class="submit" type="submit">Create account</button>
+					<p class="login">Already have an account? <a href="#login">Sign in</a></p>
+				</form>
+			</div>
+		</section>
+	</main>
+	<script>
+		const passwordInput = document.querySelector('#password');
+		const passwordToggle = document.querySelector('.password-toggle');
+		passwordToggle.addEventListener('click', () => {
+			const showing = passwordInput.type === 'text';
+			passwordInput.type = showing ? 'password' : 'text';
+			passwordToggle.textContent = showing ? 'Show' : 'Hide';
+			passwordToggle.setAttribute('aria-pressed', String(!showing));
+		});
+	</script>
+</body>
+</html>
