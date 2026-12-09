@@ -1,0 +1,242 @@
+/* Sales Management System - Form Styles */
+
+:root {
+    --form-primary: #2563eb;
+    --form-primary-hover: #1d4ed8;
+    --form-border: #d1d5db;
+    --form-text: #1f2937;
+    --form-muted: #6b7280;
+    --form-bg: #ffffff;
+    --form-error: #dc2626;
+    --form-success: #16a34a;
+    --form-radius: 8px;
+}
+
+.form-page,
+.form-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.form-card {
+    background: var(--form-bg);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    padding: 28px;
+}
+
+.form-header {
+    margin-bottom: 24px;
+}
+
+.form-header h1,
+.form-header h2 {
+    color: var(--form-text);
+    margin: 0 0 6px;
+}
+
+.form-header p {
+    color: var(--form-muted);
+    margin: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group,
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.form-grid .form-group,
+.form-grid .form-field {
+    margin-bottom: 0;
+}
+
+.form-group.full-width,
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label,
+label {
+    color: var(--form-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.required {
+    color: var(--form-error);
+}
+
+.form-control,
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--form-border);
+    border-radius: var(--form-radius);
+    background: var(--form-bg);
+    color: var(--form-text);
+    font: inherit;
+    padding: 11px 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--form-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: #9ca3af;
+}
+
+.form-control:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background: #f3f4f6;
+    color: var(--form-muted);
+    cursor: not-allowed;
+}
+
+.input-error,
+.is-invalid {
+    border-color: var(--form-error) !important;
+}
+
+.input-error:focus,
+.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.error-message,
+.invalid-feedback {
+    color: var(--form-error);
+    font-size: 13px;
+}
+
+.success-message,
+.valid-feedback {
+    color: var(--form-success);
+    font-size: 13px;
+}
+
+.help-text,
+.form-text {
+    color: var(--form-muted);
+    font-size: 13px;
+}
+
+.checkbox-group,
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+}
+
+.checkbox-group label,
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 400;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--form-primary);
+}
+
+.form-actions,
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+    border: 1px solid transparent;
+    border-radius: var(--form-radius);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 10px 16px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary,
+button[type="submit"] {
+    background: var(--form-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+    background: var(--form-primary-hover);
+}
+
+.btn-secondary {
+    background: #ffffff;
+    border-color: var(--form-border);
+    color: var(--form-text);
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+}
+
+.btn-danger {
+    background: var(--form-error);
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .form-page,
+    .form-container {
+        padding: 16px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions,
+    .form-buttons {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
