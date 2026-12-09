@@ -1,0 +1,41 @@
+<!-- REST API endpoint for retrieving a specific purchase.
+     File: Backend/api/purchases/get.php
+ -->
+<?php
+// REST API endpoint for retrieving a specific purchase
+header('Content-Type: application/json');
+
+// Include necessary files and initialize database connection
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../models/Purchase.php';
+
+if (!class_exists('Purchase')) {
+    http_response_code(500);
+    echo json_encode(array("message" => "Purchase model is unavailable."));
+    exit;
+}
+
+// Get the raw POST data
+$data = json_decode(file_get_contents("php://input"));
+
+if (!isset($db) || !$data || !isset($data->id)) {
+    http_response_code(400);
+    echo json_encode(array("message" => "Invalid purchase data."));
+    exit;
+}
+
+// Create a new Purchase object
+$purchase = new Purchase($db);
+$purchase->id = $data->id;
+
+// Retrieve the purchase
+$result = $purchase->getById();
+
+if ($result) {
+    http_response_code(200);
+    echo json_encode($result);
+} else {
+    http_response_code(404);
+    echo json_encode(array("message" => "Purchase not found."));
+}
+?>
