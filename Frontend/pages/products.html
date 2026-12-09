@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Products | Sales Management</title>
+	<style>
+		:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f6f8fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.app{min-height:100vh;display:grid;grid-template-columns:240px 1fr}aside{background:#111827;color:#d1d5db;padding:25px 16px}.brand{font-weight:700;color:#fff;font-size:17px;padding:4px 10px 32px}.brand span{display:inline-grid;place-items:center;background:#4f46e5;border-radius:9px;width:32px;height:32px;margin-right:8px}nav a{display:block;color:#c5ccda;text-decoration:none;padding:11px 12px;border-radius:8px;margin:4px 0}nav a:hover,nav a.active{background:#252d3b;color:white}main{padding:30px clamp(18px,4vw,54px);min-width:0}.top{display:flex;justify-content:space-between;color:#718096;font-size:13px;margin-bottom:32px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}h1{font-size:30px;letter-spacing:-.03em;margin:0}p{color:#718096;margin:7px 0 0}.button{border:0;border-radius:8px;padding:10px 15px;font:inherit;font-weight:600;cursor:pointer}.primary{background:#4f46e5;color:#fff}.primary:hover{background:#4338ca}.panel{background:#fff;border:1px solid #e6eaf0;border-radius:12px;box-shadow:0 2px 6px #17203308}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 19px;border-bottom:1px solid #e6eaf0}.toolbar h2{font-size:16px;margin:0}.filters{display:flex;gap:10px}input,select{min-height:40px;padding:8px 11px;border:1px solid #d9e0e9;border-radius:7px;background:#fff;font:inherit;color:#172033}.search{width:min(250px,40vw)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th{background:#fafbfc;color:#778397;font-size:11px;letter-spacing:.06em;text-transform:uppercase}th,td{padding:13px 19px}td{border-top:1px solid #edf0f4}.empty{text-align:center;padding:56px 18px;color:#718096}.empty[hidden]{display:none}.empty h3{margin:0 0 5px;color:#172033;font-size:16px}.empty p{margin:0}.message{min-height:22px;font-size:13px}.status{border-radius:99px;background:#e9f8ef;color:#21804a;padding:3px 9px;font-size:12px}.status.off{background:#f0f2f5;color:#657185}dialog{border:0;border-radius:12px;width:min(440px,calc(100% - 30px));padding:0;box-shadow:0 20px 70px #10182840}dialog::backdrop{background:#10182880}.dialog-title,.actions{padding:17px 21px}.dialog-title{border-bottom:1px solid #e6eaf0}.dialog-title h2{margin:0;font-size:19px}.fields{display:grid;gap:13px;padding:20px 21px}.fields label{display:grid;gap:6px;color:#475467;font-size:13px;font-weight:600}.fields input{width:100%}.actions{display:flex;justify-content:flex-end;gap:9px;border-top:1px solid #e6eaf0}.secondary{border:1px solid #e6eaf0;background:#fff;color:#344054}@media(max-width:720px){.app{grid-template-columns:1fr}aside{padding:12px 15px}.brand{padding:0 4px 12px}nav{display:flex;overflow:auto}nav a{flex:none}.top{margin-bottom:24px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%}.search{flex:1;width:100%}}@media(max-width:460px){.intro{align-items:flex-start;flex-direction:column}.intro .button{width:100%}.filters{flex-direction:column}}
+	</style>
+</head>
+<body>
+	<div class="app">
+		<aside>
+			<div class="brand"><span>S</span>Sales Management</div>
+			<nav aria-label="Main navigation">
+				<a href="dashboard.html">Dashboard</a>
+				<a href="customers.html">Customers</a>
+				<a class="active" href="products.html" aria-current="page">Products</a>
+				<a href="orders.html">Orders</a>
+				<a href="reports.html">Reports</a>
+			</nav>
+		</aside>
+		<main>
+			<div class="top"><span>Workspace / Products</span><span>Product catalog</span></div>
+			<section>
+				<div class="intro"><div><h1>Products</h1><p>Manage your catalog, pricing, and availability.</p></div><button class="button primary" id="add">＋ Add product</button></div>
+				<div class="panel">
+					<div class="toolbar"><h2>Product catalog</h2><div class="filters"><input class="search" id="search" type="search" placeholder="Search products…" aria-label="Search products"><select id="filter" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div>
+					<div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+					<div class="empty" id="empty"><h3 id="empty-title">Loading products…</h3><p id="empty-copy"></p></div>
+				</div>
+				<div class="message" id="message" role="status" aria-live="polite"></div>
+			</section>
+		</main>
+	</div>
+	<dialog id="dialog"><form id="form"><div class="dialog-title"><h2>Add product</h2></div><div class="fields"><label>Product name<input name="name" required maxlength="120"></label><label>SKU<input name="sku" required maxlength="64"></label><label>Category<input name="category" maxlength="80"></label><label>Price<input name="price" type="number" min="0" step="0.01" required></label><label>Stock quantity<input name="stock" type="number" min="0" step="1" required></label></div><div class="actions"><button class="button secondary" type="button" id="cancel">Cancel</button><button class="button primary" type="submit">Save product</button></div></form></dialog>
+	<script>
+		// Data is fetched from the application API; this page contains no mock records.
+		const endpoint='/api/products';
+		const rows=document.getElementById('rows'),empty=document.getElementById('empty'),message=document.getElementById('message');
+		const search=document.getElementById('search'),filter=document.getElementById('filter'),dialog=document.getElementById('dialog');
+		let products=[];
+		const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+		function render(){
+			const q=search.value.trim().toLowerCase(),state=filter.value;
+			const list=products.filter(p=>`${p.name||''} ${p.sku||''} ${p.category||''}`.toLowerCase().includes(q)&&(!state||(state==='active')===(p.active!==false)));
+			rows.innerHTML=list.map(p=>{const active=p.active!==false,price=Number(p.price);return `<tr><td><strong>${safe(p.name)}</strong></td><td>${safe(p.sku)}</td><td>${safe(p.category||'—')}</td><td>${Number.isFinite(price)?price.toLocaleString(undefined,{style:'currency',currency:p.currency||'USD'}):'—'}</td><td>${safe(p.stock??'—')}</td><td><span class="status ${active?'':'off'}">${active?'Active':'Inactive'}</span></td></tr>`}).join('');
+			empty.hidden=list.length>0;
+			document.getElementById('empty-title').textContent=products.length?'No matching products':'No products yet';
+			document.getElementById('empty-copy').textContent=products.length?'Try changing your search or filters.':'Add a product to start building your catalog.';
+		}
+		async function load(){
+			try{const response=await fetch(endpoint,{headers:{Accept:'application/json'}});if(!response.ok)throw Error(`Unable to load products (${response.status})`);const data=await response.json();products=Array.isArray(data)?data:(data.products||[]);render();message.textContent='';}
+			catch(error){products=[];rows.innerHTML='';empty.hidden=false;document.getElementById('empty-title').textContent='Unable to load products';document.getElementById('empty-copy').textContent='Check your connection and try again.';message.textContent=error.message;}
+		}
+		document.getElementById('add').addEventListener('click',()=>dialog.showModal());
+		document.getElementById('cancel').addEventListener('click',()=>dialog.close());
+		search.addEventListener('input',render);filter.addEventListener('change',render);
+		document.getElementById('form').addEventListener('submit',async event=>{
+			event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type=submit]'),data=new FormData(form);button.disabled=true;
+			try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:data.get('name').trim(),sku:data.get('sku').trim(),category:data.get('category').trim(),price:Number(data.get('price')),stock:Number(data.get('stock'))})});if(!response.ok)throw Error(`Unable to save product (${response.status})`);form.reset();dialog.close();message.textContent='Product saved.';await load();}
+			catch(error){message.textContent=error.message;}finally{button.disabled=false;}
+		});
+		load();
+	</script>
+</body>
+</html>
