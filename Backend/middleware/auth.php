@@ -21,3 +21,5 @@ if (!isAuthenticated()) {
     http_response_code(302);
     exit();
 }
+
+
