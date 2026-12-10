@@ -26,3 +26,4 @@ class PaymentValidator
         return $errors;
     }
 }
+
